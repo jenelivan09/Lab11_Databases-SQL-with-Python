@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Welcome, {{ user.display_name }}</h1>
+
+    <!-- Output: Flash message display -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Output: Image rendered using the required jinja template format -->
+    <div>
+        <h3>Your Profile Picture:</h3>
+        <img src="{{ url_for('static', filename='uploads/' + user.image_filename) }}" alt="Profile Image" width="200">
+    </div>
+
+    <hr>
+
+    <h3>Update Profile</h3>
+    <form action="/profile" method="POST" enctype="multipart/form-data">
+        <label>Display Name:</label>
+        <input type="text" name="display_name" value="{{ user.display_name }}"><br><br>
+        
+        <label>Profile Picture (jpg, png, jpeg):</label>
+        <input type="file" name="profile_pic" accept=".jpg, .jpeg, .png"><br><br>
+        
+        <button type="submit">Update Profile</button>
+    </form>
+</body>
+</html>
